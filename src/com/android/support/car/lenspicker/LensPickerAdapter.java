@@ -23,12 +23,13 @@ import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.graphics.drawable.Drawable;
 import android.os.AsyncTask;
-import android.support.car.ui.PagedListView;
 import android.support.v7.widget.RecyclerView;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+
+import com.android.car.view.PagedListView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -95,7 +96,7 @@ public class LensPickerAdapter extends RecyclerView.Adapter<LensPickerRow>
                 ResolveInfo rInfo = mResolveInfos.get(i);
                 String packageName = LensPickerUtils.getPackageName(rInfo);
                 Intent launchIntent = LensPickerUtils.getLaunchIntent(packageName, rInfo,
-                        mPackageManager, mSharedPrefs);
+                        mPackageManager);
                 if (launchIntent == null) {
                     Log.w(TAG, "No launch intent for package " + packageName + " skipping.");
                     continue;
